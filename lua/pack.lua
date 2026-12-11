@@ -22,6 +22,7 @@ vim.pack.add({
     "https://github.com/nvim-tree/nvim-tree.lua",
     "https://github.com/nvim-mini/mini.nvim",
     "https://github.com/windwp/nvim-autopairs",
+    "https://github.com/mistricky/codesnap.nvim",
    -- "https://github.com/numToStr/Comment.nvim",
     "https://github.com/akinsho/bufferline.nvim",
 })
@@ -133,3 +134,22 @@ vim.keymap.set("n", "<leader>gd", "<cmd>Gvdiffsplit<CR>", { desc = "Git diff spl
            vim.b.miniindentscope_disable = true
        end,
    })
+
+
+   
+--- codesnap: turn a code selection into a shareable image ---
+require("codesnap").setup({
+    mac_window_bar = true,
+    has_breadcrumbs = true,
+    code_font_family = "JetBrainsMono Nerd Font",
+    bg_theme = "none",
+    bg_padding = 0,
+    watermark_font_family = "Pacifico",
+    watermark = " ",
+    save_path = vim.fn.expand("~/Pictures/codesnap.png"),
+})
+
+vim.keymap.set("x", "<leader>cs", "<Esc><cmd>CodeSnap<CR>",
+    { desc = "Code snapshot to clipboard" })
+vim.keymap.set("x", "<leader>cx", "<Esc><cmd>CodeSnapSave<CR>",
+    { desc = "Code snapshot to ~/Pictures" })
