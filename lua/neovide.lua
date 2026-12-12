@@ -97,6 +97,23 @@ vim.keymap.set("n", "<space>fc", cycle_font, { desc = "Cycle Neovide fonts" })
      vim.keymap.set("n", "<D-[>", function() set_opacity(vim.g.neovide_normal_opacity - 0.02) end,
        { desc = "More transparent background (Cmd+[)" })
      vim.keymap.set("n", "<leader>b0", function() set_opacity(0.95) end, { desc = "Reset background opacity" })
+       -- Cmd+Shift+B: switch between glass (blur) and fully solid background
+  local solid_mode, saved_window, saved_normal = false, nil, nil
+  vim.keymap.set("n", "<D-B>", function()
+    if not solid_mode then
+      saved_window = vim.g.neovide_opacity
+      saved_normal = vim.g.neovide_normal_opacity
+      vim.g.neovide_opacity = 1.0
+      vim.g.neovide_normal_opacity = 1.0
+      solid_mode = true
+      vim.notify("Solid background", vim.log.levels.INFO, { title = "Neovide" })
+    else
+      vim.g.neovide_opacity = saved_window
+      vim.g.neovide_normal_opacity = saved_normal
+      solid_mode = false
+      vim.notify("Glass background", vim.log.levels.INFO, { title = "Neovide" })
+    end
+  end, { desc = "Toggle solid / glass background (Cmd+Shift+B)" })
    end
 
    
