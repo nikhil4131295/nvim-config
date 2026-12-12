@@ -135,21 +135,24 @@ vim.keymap.set("n", "<leader>gd", "<cmd>Gvdiffsplit<CR>", { desc = "Git diff spl
        end,
    })
 
-
-   
 --- codesnap: turn a code selection into a shareable image ---
 require("codesnap").setup({
-    mac_window_bar = true,
-    has_breadcrumbs = true,
-    code_font_family = "JetBrainsMono Nerd Font",
-    bg_theme = "none",
-    bg_padding = 0,
-    watermark_font_family = "Pacifico",
-    watermark = " ",
-    save_path = vim.fn.expand("~/Pictures/codesnap.png"),
+    snapshot_config = {
+        window = {
+            mac_window_bar = true,
+            margin = { x = 0, y = 0 },
+            shadow = { radius = 0, color = "#00000000" },
+        },
+        code_config = {
+            font_family = "JetBrainsMono Nerd Font",
+        },
+        watermark = { content = "", color = "#00000000" },
+        background = "#00000000",
+    },
 })
 
 vim.keymap.set("x", "<leader>cs", "<Esc><cmd>CodeSnap<CR>",
     { desc = "Code snapshot to clipboard" })
-vim.keymap.set("x", "<leader>cx", "<Esc><cmd>CodeSnapSave<CR>",
+vim.keymap.set("x", "<leader>cx",
+    "<Esc><cmd>CodeSnapSave " .. vim.fn.expand("~/Pictures/codesnap.png") .. "<CR>",
     { desc = "Code snapshot to ~/Pictures" })
