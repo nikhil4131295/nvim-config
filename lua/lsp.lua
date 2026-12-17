@@ -44,9 +44,6 @@ vim.lsp.config("clangd", {
 vim.lsp.enable({
     "clangd",
     "lua_ls",
-    "marksman",
-    "gopls",
-    "rust_analyzer",
 })
 
 
