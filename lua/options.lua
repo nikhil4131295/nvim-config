@@ -50,7 +50,8 @@ opt.cmdheight = 0
 vim.api.nvim_create_autocmd("TextYankPost", {
     desc = "Highlight when yanking (copying) text",
     callback = function()
-        vim.hl.on_yank()
+            local highlight = vim.hl.hl_op or vim.hl.on_yank
+    highlight()
     end,
 })
 
@@ -69,3 +70,8 @@ vim.opt.sidescrolloff = 0
 vim.keymap.set({ "n", "v", "i" }, "<ScrollWheelRight>", "<Nop>", { silent = true })
 vim.keymap.set({ "n", "v", "i" }, "<ScrollWheelLeft>", "<Nop>", { silent = true })
 
+
+-- Disable unused language providers (silences :checkhealth warnings)
+vim.g.loaded_node_provider = 0
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_ruby_provider = 0
