@@ -359,14 +359,12 @@ vim.keymap.set("i", "<D-Z>", "<C-o><C-r>", { desc = "Redo change in insert mode"
      command = "startinsert",
    })
 
-   
    -- Window navigation with Ctrl + h/j/k/l (code, tree, error list, terminal panel)
    for _, dir in ipairs({ "h", "j", "k", "l" }) do
      vim.keymap.set("n", "<C-" .. dir .. ">", "<C-w>" .. dir, { desc = "Move to window " .. dir })
      vim.keymap.set("t", "<C-" .. dir .. ">", "<C-\\><C-n><C-w>" .. dir, { desc = "Move to window " .. dir })
    end
 
-   
    -- Browser-style tabs: Cmd+W closes, Cmd+Shift+T reopens the last closed file
    local closed_files = {}
 
