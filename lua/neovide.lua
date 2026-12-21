@@ -115,10 +115,3 @@ vim.keymap.set("n", "<space>fc", cycle_font, { desc = "Cycle Neovide fonts" })
     end
   end, { desc = "Toggle solid / glass background (Cmd+Shift+B)" })
    end
-
-   
--- Smooth horizontal cursor glide within a line (smear settings unchanged)
-if vim.g.neovide then
-    vim.g.neovide_cursor_animation_length = 0.10
-    vim.g.neovide_cursor_short_animation_length = 0.04
-end
